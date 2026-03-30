@@ -1,0 +1,43 @@
+name: kosodate_rashinban
+description: 地域と繋がる子育て応援アプリ
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase Core
+  firebase_core: ^3.8.1
+
+  # Authentication
+  firebase_auth: ^5.3.4
+  google_sign_in: ^6.2.2
+  sign_in_with_apple: ^6.1.3
+
+  # Database
+  cloud_firestore: ^5.6.0
+
+  # State Management
+  provider: ^6.1.1
+
+  # UI
+  cupertino_icons: ^1.0.6
+  intl: ^0.18.1
+
+  # Utilities
+  shared_preferences: ^2.2.2
+  uuid: ^4.3.3
+  fl_chart: ^0.69.0
+  url_launcher: ^6.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true

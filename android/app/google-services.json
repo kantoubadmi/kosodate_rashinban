@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "948408733502",
+    "project_id": "kosodate-rashinban",
+    "storage_bucket": "kosodate-rashinban.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:948408733502:android:722f29de346dbea5e2a66f",
+        "android_client_info": {
+          "package_name": "jp.kosodate.rashinban"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "948408733502-61pq6aadeekbd1kku3sd8pvg0i6s0hv5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBj8HzT-W7pdQyn39vau-AKmeC_RbNIEhU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "948408733502-61pq6aadeekbd1kku3sd8pvg0i6s0hv5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "948408733502-lgkrla8kbqoef7sjhvisjisg8vfseccm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "jp.kosodate.rashinban"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,33 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "kosodate-rashinban",
+          "appId": "1:948408733502:android:722f29de346dbea5e2a66f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "kosodate-rashinban",
+          "configurations": {
+            "android": "1:948408733502:android:722f29de346dbea5e2a66f",
+            "ios": "1:948408733502:ios:6976dc980d5e6b69e2a66f",
+            "web": "1:948408733502:web:accec1335fdf036be2a66f"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs20",
+    "predeploy": [
+      "npm --prefix \"$RESOURCE_DIR\" run build"
+    ]
+  }
+}

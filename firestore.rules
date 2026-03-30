@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection
+    match /users/{userId} {
+      // Allow users to read/write their own user document
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // Children subcollection
+      match /children/{childId} {
+        // Allow users to read/write their own children
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Records collection
+    match /records/{recordId} {
+      // Allow users to read/write their own records
+      allow read, write: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Events collection (public read, admin write)
+    match /events/{eventId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only admin can write via Firebase Console or Admin SDK
+    }
+
+    // Forum posts collection
+    match /forum_posts/{postId} {
+      // Allow authenticated users to read all posts
+      allow read: if request.auth != null;
+      // Allow authenticated users to create posts
+      allow create: if request.auth != null;
+      // Allow users to update/delete their own posts
+      allow update, delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    }
+
+    // Forum replies collection
+    match /forum_replies/{replyId} {
+      // Allow authenticated users to read all replies
+      allow read: if request.auth != null;
+      // Allow authenticated users to create replies
+      allow create: if request.auth != null;
+      // Allow users to update/delete their own replies
+      allow update, delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    }
+  }
+}
